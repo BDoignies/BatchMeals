@@ -1,0 +1,619 @@
+// Recettes de départ — format texte de l'application (voir docs/FORMAT.md)
+
+# Riz basmati
+> Riz nature cuit par absorption, à utiliser comme base dans d'autres recettes.
+type: composant
+portions: 4
+actif: 5 min
+passif: 15 min
+équipement: plaques
+tags: base
+frigo: 3
+congélateur: 60
+
+## Ingrédients
+280 g riz basmati
+sel
+
+## Étapes
+1. Rincer le riz jusqu'à ce que l'eau soit claire.
+2. Le mettre dans une casserole avec 1,5 fois son volume d'eau salée.
+3. Porter à ébullition, couvrir et cuire 12 min à feu très doux.
+4. Laisser reposer 5 min hors du feu avant d'égrainer.
+
+# Sauce tomate maison
+> Une base de sauce tomate qui se garde bien : idéale en batch.
+type: composant
+portions: 6
+actif: 10 min
+passif: 30 min
+équipement: plaques
+tags: base, sauce
+frigo: 5
+congélateur: 120
+
+## Ingrédients
+800 g tomates pelées (conserve)
+1 oignon
+2 gousses ail
+2 c. à soupe huile d'olive
+1 c. à café sucre
+1 c. à café herbes de Provence
+sel
+poivre
+
+## Étapes
+1. Émincer l'oignon et l'ail, les faire revenir 5 min dans l'huile d'olive.
+2. Ajouter les tomates, le sucre et les herbes. Saler, poivrer.
+3. Laisser mijoter 30 min à feu doux en écrasant les tomates.
+4. Mixer si on préfère une sauce lisse.
+
+# Vinaigrette moutarde
+type: composant
+portions: 4
+actif: 3 min
+tags: base, sauce
+frigo: 7
+congélateur: non
+
+## Ingrédients
+1 c. à café moutarde
+1 c. à soupe vinaigre de vin
+3 c. à soupe huile d'olive
+sel
+poivre
+
+## Étapes
+1. Mélanger la moutarde, le vinaigre et le sel.
+2. Ajouter l'huile en fouettant. Poivrer.
+
+# Poulet croustillant
+> Panure au four : la version « poulet frit » sans friteuse. Se remplace par du tofu.
+type: composant
+portions: 4
+actif: 20 min
+passif: 20 min
+équipement: four
+tags: pané
+frigo: 3
+congélateur: 60
+
+## Ingrédients
+Protéine: 500 g filet de poulet | 400 g tofu ferme
+60 g farine
+2 œufs
+100 g chapelure
+1 c. à café paprika
+2 c. à soupe huile de tournesol
+sel
+
+## Étapes
+1. Préchauffer le four à 220 °C.
+2. Couper le poulet (ou le tofu) en lanières.
+3. Passer chaque morceau dans la farine, puis l'œuf battu, puis la chapelure mélangée au paprika et au sel.
+4. Disposer sur une plaque huilée, arroser d'un filet d'huile et enfourner 20 min en retournant à mi-cuisson.
+
+# Curry de pois chiches
+> Curry doux au lait de coco, la protéine est au choix.
+type: plat
+portions: 4
+actif: 20 min
+passif: 20 min
+équipement: plaques
+tags: indien, mijoté
+frigo: 4
+congélateur: 90
+
+## Ingrédients
+2 boîtes pois chiches (conserve)
+1 oignon
+2 gousses ail
+15 g gingembre frais
+2 c. à soupe curry en poudre
+400 g tomates pelées (conserve)
+400 ml lait de coco
+200 g épinards frais
+? Protéine en plus: 300 g filet de poulet | 300 g tofu ferme
+2 portions @Riz basmati
+? coriandre (ciselée)
+
+## Étapes
+1. Émincer l'oignon, l'ail et le gingembre. Les faire revenir 5 min.
+2. Ajouter le curry, puis les tomates et le lait de coco.
+3. Ajouter les pois chiches égouttés (et la protéine choisie, coupée en dés) et laisser mijoter 20 min.
+4. Ajouter les épinards en fin de cuisson et servir avec le riz.
+
+# Chili
+> Chili généreux. Version végétale aux lentilles ou classique au bœuf.
+type: plat
+portions: 6
+actif: 20 min
+passif: 45 min
+équipement: plaques
+tags: mexicain, mijoté, batch
+frigo: 4
+congélateur: 120
+
+## Ingrédients
+Protéine: 500 g bœuf haché 5% | 200 g lentilles vertes
+2 oignons
+2 gousses ail
+1 poivron rouge
+2 boîtes haricots rouges (conserve)
+800 g tomates pelées (conserve)
+2 c. à soupe concentré de tomate
+2 c. à café cumin
+1 c. à café paprika
+1 pincée piment de Cayenne
+2 c. à soupe huile d'olive
+3 portions @Riz basmati
+
+## Étapes
+1. Faire revenir l'oignon, l'ail et le poivron coupés dans l'huile.
+2. Ajouter la viande (ou les lentilles rincées) et les épices, faire revenir 5 min.
+3. Ajouter tomates, concentré et 300 ml d'eau (500 ml avec les lentilles). Mijoter 40 min.
+4. Ajouter les haricots rouges égouttés 10 min avant la fin. Servir avec le riz.
+
+# Gratin dauphinois
+type: accompagnement
+portions: 4
+actif: 20 min
+passif: 1 h
+équipement: four, plat à gratin
+tags: réconfortant, français
+frigo: 3
+congélateur: non
+
+## Ingrédients
+1 kg pommes de terre
+400 ml lait demi-écrémé
+200 ml crème liquide
+1 gousse ail
+1 pincée noix de muscade
+10 g beurre
+sel
+poivre
+
+## Étapes
+1. Préchauffer le four à 160 °C. Éplucher et trancher finement les pommes de terre.
+2. Les faire cuire 10 min dans le lait avec l'ail écrasé, la muscade, sel et poivre.
+3. Verser dans un plat beurré, napper de crème.
+4. Enfourner 1 h jusqu'à ce que le dessus soit doré.
+
+# Ratatouille
+type: plat
+portions: 4
+actif: 30 min
+passif: 45 min
+équipement: plaques
+tags: provençal, été, batch
+frigo: 5
+congélateur: 90
+
+## Ingrédients
+2 courgettes
+1 aubergine
+1 poivron rouge
+4 tomates
+1 oignon
+2 gousses ail
+4 c. à soupe huile d'olive
+1 c. à café herbes de Provence
+? Féculent: 2 portions @Riz basmati | 250 g semoule de couscous
+sel
+
+## Étapes
+1. Couper tous les légumes en dés.
+2. Faire revenir oignon et poivron, puis ajouter l'aubergine, la courgette, l'ail et les tomates.
+3. Ajouter les herbes, saler et laisser mijoter 45 min à couvert.
+
+# Velouté de potiron
+type: plat
+portions: 4
+actif: 15 min
+passif: 30 min
+équipement: plaques, mixeur
+tags: soupe, automne, hiver
+frigo: 4
+congélateur: 90
+
+## Ingrédients
+Courge: 1 kg potiron | 1 butternut | 1 potimarron
+2 pommes de terre
+1 oignon
+800 ml bouillon de légumes
+? 100 ml crème liquide
+? 40 g graines de sésame (torréfiées)
+sel
+poivre
+
+## Étapes
+1. Éplucher et couper la courge et les pommes de terre en cubes, émincer l'oignon.
+2. Faire revenir l'oignon, ajouter les légumes et le bouillon.
+3. Cuire 30 min puis mixer. Ajouter la crème si souhaité.
+
+# Soupe poireaux pommes de terre
+type: plat
+portions: 4
+actif: 15 min
+passif: 30 min
+équipement: plaques, mixeur
+tags: soupe, hiver
+frigo: 4
+congélateur: 90
+
+## Ingrédients
+3 poireaux
+3 pommes de terre
+1 oignon
+1 l bouillon de légumes
+1 c. à soupe beurre
+? 2 c. à soupe crème fraîche épaisse
+sel
+poivre
+
+## Étapes
+1. Laver et émincer les poireaux, couper les pommes de terre en dés.
+2. Faire suer les poireaux et l'oignon dans le beurre 5 min.
+3. Ajouter pommes de terre et bouillon, cuire 30 min puis mixer.
+
+# Quiche
+> Quiche de base, garniture au choix.
+type: plat
+portions: 6
+actif: 15 min
+passif: 35 min
+équipement: four, moule à tarte
+tags: français, tarte
+frigo: 3
+congélateur: 60
+
+## Ingrédients
+1 pâte brisée
+Garniture: 200 g lardons | 3 poireaux | 200 g saumon
+3 œufs
+200 ml crème liquide
+200 ml lait demi-écrémé
+80 g emmental râpé
+1 pincée noix de muscade
+? 1 laitue (en accompagnement)
+sel
+poivre
+
+## Étapes
+1. Préchauffer le four à 200 °C. Étaler la pâte dans le moule.
+2. Faire revenir la garniture (lardons, poireaux émincés ou saumon en dés).
+3. Battre œufs, crème, lait, muscade, sel et poivre.
+4. Répartir la garniture et le fromage sur la pâte, verser l'appareil.
+5. Cuire 35 min.
+
+# Salade de lentilles
+type: plat
+portions: 4
+actif: 15 min
+passif: 25 min
+équipement: plaques
+tags: salade, froid, lunchbox
+frigo: 4
+congélateur: non
+
+## Ingrédients
+250 g lentilles vertes
+3 carottes
+2 échalotes
+1 bouquet persil
+Protéine: 4 œufs | 200 g feta | 4 tranches jambon blanc
+1 portion @Vinaigrette moutarde
+1 feuille laurier
+
+## Étapes
+1. Cuire les lentilles 25 min dans l'eau avec le laurier, sans saler. Égoutter.
+2. Couper les carottes en petits dés, ciseler les échalotes et le persil.
+3. Cuire les œufs durs 10 min si vous les choisissez.
+4. Mélanger lentilles tièdes, légumes, vinaigrette et la protéine.
+
+# Pâtes au pesto et courgettes
+type: plat
+portions: 4
+actif: 15 min
+passif: 10 min
+équipement: plaques
+tags: italien, rapide
+frigo: 3
+congélateur: non
+
+## Ingrédients
+400 g pâtes
+2 courgettes
+120 g pesto
+40 g parmesan
+? 150 g tomates (cerises)
+1 c. à soupe huile d'olive
+sel
+
+## Étapes
+1. Cuire les pâtes dans l'eau bouillante salée.
+2. Pendant ce temps, poêler les courgettes coupées en demi-rondelles dans l'huile.
+3. Mélanger pâtes, courgettes, pesto et parmesan.
+
+# Pâtes à la bolognaise
+type: plat
+portions: 4
+actif: 15 min
+passif: 30 min
+équipement: plaques
+tags: italien, batch
+frigo: 4
+congélateur: 90
+
+## Ingrédients
+400 g pâtes
+Protéine: 400 g bœuf haché 5% | 150 g lentilles corail
+3 portions @Sauce tomate maison
+1 carotte
+1 oignon
+40 g parmesan
+1 c. à soupe huile d'olive
+
+## Étapes
+1. Faire revenir l'oignon et la carotte hachés finement dans l'huile.
+2. Ajouter la viande (ou les lentilles corail et 300 ml d'eau), cuire 5 min.
+3. Ajouter la sauce tomate et mijoter 25 min.
+4. Servir sur les pâtes avec le parmesan.
+
+# Bowl croustillant
+> Riz, poulet (ou tofu) croustillant, crudités et sauce soja-sésame.
+type: plat
+portions: 2
+actif: 15 min
+équipement: râpe
+tags: bowl, asiatique
+frigo: 2
+congélateur: non
+
+## Ingrédients
+2 portions @Riz basmati
+2 portions @Poulet croustillant
+2 carottes (râpées)
+½ concombre
+? 1 avocat
+2 c. à soupe sauce soja
+1 c. à café huile de sésame
+1 c. à café graines de sésame
+
+## Étapes
+1. Râper les carottes, trancher le concombre (et l'avocat).
+2. Disposer riz, protéine croustillante et crudités dans des bols.
+3. Arroser de sauce soja mélangée à l'huile de sésame, parsemer de sésame.
+
+# Dahl de lentilles corail
+type: plat
+portions: 4
+actif: 15 min
+passif: 25 min
+équipement: plaques
+tags: indien, vegan, batch
+frigo: 4
+congélateur: 90
+
+## Ingrédients
+250 g lentilles corail
+1 oignon
+2 gousses ail
+15 g gingembre frais
+1 c. à café curcuma
+1 c. à café cumin
+1 c. à café garam masala
+400 ml lait de coco
+400 g tomates pelées (conserve)
+600 ml bouillon de légumes
+2 portions @Riz basmati
+? coriandre
+? 1 citron
+
+## Étapes
+1. Faire revenir oignon, ail et gingembre hachés avec les épices.
+2. Ajouter les lentilles rincées, les tomates, le lait de coco et le bouillon.
+3. Mijoter 25 min en remuant. Servir avec le riz, la coriandre et un filet de citron.
+
+# Taboulé
+type: plat
+portions: 4
+actif: 20 min
+passif: 30 min
+tags: salade, froid, été, lunchbox
+frigo: 3
+congélateur: non
+
+## Ingrédients
+200 g boulgour
+4 tomates
+1 concombre
+1 bouquet persil
+1 bouquet menthe
+1 oignon rouge
+2 citrons
+4 c. à soupe huile d'olive
+? Protéine: 1 boîte pois chiches (conserve) | 200 g feta
+sel
+
+## Étapes
+1. Faire gonfler le boulgour dans de l'eau bouillante salée, égoutter et laisser refroidir.
+2. Couper tomates et concombre en petits dés, ciseler herbes et oignon.
+3. Mélanger avec le jus des citrons et l'huile. Réserver 30 min au frais.
+
+# Saumon et poireaux fondants
+type: plat
+portions: 2
+actif: 15 min
+passif: 20 min
+équipement: plaques, four
+tags: poisson, hiver
+frigo: 2
+congélateur: non
+
+## Ingrédients
+2 saumon
+3 poireaux
+100 ml crème liquide
+1 c. à soupe beurre
+2 portions @Riz basmati
+½ citron
+
+## Étapes
+1. Émincer les poireaux et les faire fondre 15 min dans le beurre à feu doux, ajouter la crème.
+2. Cuire le saumon 12 min au four à 200 °C, arrosé de jus de citron.
+3. Servir avec le riz.
+
+# Omelette aux champignons
+type: plat
+portions: 2
+actif: 10 min
+passif: 5 min
+équipement: plaques
+tags: rapide, œufs
+frigo: 1
+congélateur: non
+
+## Ingrédients
+5 œufs
+200 g champignons de Paris
+1 échalote
+30 g emmental râpé
+1 c. à soupe beurre
+? 1 laitue
+? ciboulette
+sel
+poivre
+
+## Étapes
+1. Émincer et poêler les champignons avec l'échalote dans le beurre.
+2. Battre les œufs, saler, poivrer, verser sur les champignons.
+3. Parsemer de fromage, plier l'omelette quand elle est encore baveuse.
+
+# Hachis parmentier
+type: plat
+portions: 6
+actif: 30 min
+passif: 30 min
+équipement: plaques, four, plat à gratin
+tags: français, réconfortant, batch
+frigo: 3
+congélateur: 90
+
+## Ingrédients
+1,2 kg pommes de terre
+Protéine: 600 g bœuf haché 5% | 250 g lentilles vertes
+2 oignons
+2 carottes
+200 ml lait demi-écrémé
+40 g beurre
+60 g emmental râpé
+1 c. à soupe concentré de tomate
+sel
+poivre
+
+## Étapes
+1. Cuire les pommes de terre épluchées 20 min à l'eau, les écraser avec lait et beurre.
+2. Faire revenir oignons et carottes hachés, ajouter la viande (ou les lentilles cuites) et le concentré.
+3. Étaler la viande dans un plat, recouvrir de purée et de fromage.
+4. Gratiner 30 min à 200 °C.
+
+# Endives au jambon
+type: plat
+portions: 4
+actif: 20 min
+passif: 30 min
+équipement: four, plat à gratin, plaques
+tags: français, hiver
+frigo: 2
+congélateur: non
+
+## Ingrédients
+8 endives
+8 tranches jambon blanc
+30 g beurre
+30 g farine
+500 ml lait demi-écrémé
+80 g emmental râpé
+1 pincée noix de muscade
+sel
+poivre
+
+## Étapes
+1. Cuire les endives 15 min à la vapeur ou à la poêle, bien les égoutter.
+2. Préparer une béchamel : faire fondre le beurre, ajouter la farine puis le lait en fouettant.
+3. Enrouler chaque endive dans une tranche de jambon, disposer dans le plat.
+4. Napper de béchamel, parsemer de fromage et gratiner 30 min à 200 °C.
+
+# Wok de légumes et nouilles
+type: plat
+portions: 2
+actif: 20 min
+passif: 5 min
+équipement: wok
+tags: asiatique, rapide
+frigo: 2
+congélateur: non
+
+## Ingrédients
+150 g nouilles aux œufs
+Protéine: 250 g filet de poulet | 200 g tofu fumé
+1 poivron rouge
+2 carottes
+1 oignon
+150 g champignons de Paris
+3 c. à soupe sauce soja
+10 g gingembre frais
+1 c. à soupe huile de tournesol
+? 30 g cacahuètes
+
+## Étapes
+1. Cuire les nouilles selon le paquet, égoutter.
+2. Saisir la protéine coupée en lanières dans l'huile très chaude, réserver.
+3. Faire sauter les légumes émincés et le gingembre 5 min.
+4. Ajouter nouilles, protéine et sauce soja, mélanger 1 min.
+
+# Poêlée de patates douces et brocoli
+type: plat
+portions: 2
+actif: 15 min
+passif: 20 min
+équipement: plaques
+tags: rapide, vegan
+frigo: 3
+congélateur: non
+
+## Ingrédients
+1 patate douce
+1 brocoli
+1 oignon rouge
+Protéine: 1 boîte pois chiches (conserve) | 200 g tofu fumé
+1 c. à café paprika
+2 c. à soupe huile d'olive
+sel
+
+## Étapes
+1. Couper la patate douce en dés, le brocoli en fleurettes, émincer l'oignon.
+2. Faire rissoler la patate douce 10 min dans l'huile, ajouter brocoli, oignon et protéine.
+3. Assaisonner de paprika et sel, cuire encore 10 min à couvert.
+
+# Carottes râpées
+> Entrée express, parfaite pour finir des carottes.
+type: entrée
+portions: 4
+actif: 10 min
+équipement: râpe
+tags: crudités, rapide, anti-gaspi
+frigo: 2
+congélateur: non
+
+## Ingrédients
+4 carottes
+1 portion @Vinaigrette moutarde
+½ citron
+? persil
+
+## Étapes
+1. Râper les carottes.
+2. Assaisonner avec la vinaigrette et le jus de citron.

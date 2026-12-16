@@ -1,0 +1,1736 @@
+[
+{
+"name": "Carotte",
+"ciqual": 20009,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"carottes"
+],
+"pieceName": "carotte moyenne",
+"pieceWeight": 125,
+"shelfDays": 21
+},
+{
+"name": "Oignon",
+"ciqual": 20034,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"oignon jaune",
+"oignon blanc"
+],
+"pieceName": "oignon moyen",
+"pieceWeight": 120,
+"shelfDays": 60
+},
+{
+"name": "Oignon rouge",
+"ciqual": 20238,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "oignon rouge",
+"pieceWeight": 120,
+"shelfDays": 45
+},
+{
+"name": "Échalote",
+"ciqual": 20097,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "échalote",
+"pieceWeight": 30,
+"shelfDays": 60
+},
+{
+"name": "Ail",
+"ciqual": 11000,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"gousse d'ail"
+],
+"pieceName": "gousse",
+"pieceWeight": 5,
+"shelfDays": 60
+},
+{
+"name": "Poireau",
+"ciqual": 20039,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "poireau",
+"pieceWeight": 200,
+"shelfDays": 7,
+"season": [
+1,
+2,
+3,
+4,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Pomme de terre",
+"ciqual": 4008,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"patate"
+],
+"pieceName": "pomme de terre moyenne",
+"pieceWeight": 150,
+"shelfDays": 30
+},
+{
+"name": "Patate douce",
+"ciqual": 4101,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "patate douce",
+"pieceWeight": 300,
+"shelfDays": 21,
+"season": [
+1,
+2,
+3,
+10,
+11,
+12
+]
+},
+{
+"name": "Courgette",
+"ciqual": 20020,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "courgette",
+"pieceWeight": 250,
+"shelfDays": 7,
+"season": [
+6,
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Aubergine",
+"ciqual": 20053,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "aubergine",
+"pieceWeight": 300,
+"shelfDays": 6,
+"season": [
+6,
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Poivron rouge",
+"ciqual": 20087,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"poivron"
+],
+"pieceName": "poivron",
+"pieceWeight": 170,
+"shelfDays": 7,
+"season": [
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Poivron vert",
+"ciqual": 20085,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "poivron",
+"pieceWeight": 170,
+"shelfDays": 7,
+"season": [
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Tomate",
+"ciqual": 20047,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "tomate moyenne",
+"pieceWeight": 120,
+"shelfDays": 6,
+"season": [
+6,
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Concombre",
+"ciqual": 20019,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "concombre",
+"pieceWeight": 350,
+"shelfDays": 7,
+"season": [
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"name": "Laitue",
+"ciqual": 20031,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"salade verte",
+"salade"
+],
+"pieceName": "salade",
+"pieceWeight": 300,
+"shelfDays": 5,
+"season": [
+4,
+5,
+6,
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Mâche",
+"ciqual": 20099,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "package",
+"packageQty": 150,
+"packageUnit": "g",
+"shelfDays": 4,
+"season": [
+1,
+2,
+3,
+10,
+11,
+12
+]
+},
+{
+"name": "Épinards frais",
+"ciqual": 20059,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"épinard",
+"pousses d'épinard"
+],
+"packageQty": 300,
+"packageUnit": "g",
+"shelfDays": 3,
+"season": [
+1,
+2,
+3,
+4,
+5,
+10,
+11,
+12
+]
+},
+{
+"name": "Champignon de Paris",
+"ciqual": 20056,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"champignon",
+"champignons de paris"
+],
+"pieceName": "champignon",
+"pieceWeight": 20,
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": 5
+},
+{
+"name": "Brocoli",
+"ciqual": 20057,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "tête de brocoli",
+"pieceWeight": 400,
+"shelfDays": 5,
+"season": [
+6,
+7,
+8,
+9,
+10,
+11
+]
+},
+{
+"name": "Chou-fleur",
+"ciqual": 20016,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "chou-fleur",
+"pieceWeight": 800,
+"shelfDays": 6,
+"season": [
+1,
+2,
+3,
+4,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Potiron",
+"ciqual": 20044,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "weight",
+"aliases": [
+"citrouille"
+],
+"shelfDays": 5,
+"season": [
+1,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Courge butternut",
+"ciqual": 20138,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"butternut",
+"courge"
+],
+"pieceName": "butternut",
+"pieceWeight": 1200,
+"shelfDays": 60,
+"season": [
+1,
+2,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Potimarron",
+"ciqual": 20132,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "potimarron",
+"pieceWeight": 1200,
+"shelfDays": 60,
+"season": [
+1,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Navet",
+"ciqual": 20064,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "navet",
+"pieceWeight": 150,
+"shelfDays": 14,
+"season": [
+1,
+2,
+3,
+10,
+11,
+12
+]
+},
+{
+"name": "Betterave cuite",
+"ciqual": 20003,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"betterave"
+],
+"pieceName": "betterave",
+"pieceWeight": 125,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": 5,
+"season": [
+1,
+2,
+3,
+7,
+8,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Endive",
+"ciqual": 20026,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"chicon"
+],
+"pieceName": "endive",
+"pieceWeight": 120,
+"shelfDays": 7,
+"season": [
+1,
+2,
+3,
+4,
+10,
+11,
+12
+]
+},
+{
+"name": "Chou vert",
+"ciqual": 20069,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"chou"
+],
+"pieceName": "chou",
+"pieceWeight": 1000,
+"shelfDays": 10,
+"season": [
+1,
+2,
+3,
+10,
+11,
+12
+]
+},
+{
+"name": "Chou rouge",
+"ciqual": 20014,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "chou rouge",
+"pieceWeight": 1000,
+"shelfDays": 14,
+"season": [
+1,
+2,
+3,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Radis",
+"ciqual": 20045,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"radis rose"
+],
+"pieceName": "radis",
+"pieceWeight": 10,
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": 4,
+"season": [
+3,
+4,
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"name": "Haricots verts",
+"ciqual": 20061,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "weight",
+"aliases": [
+"haricot vert"
+],
+"shelfDays": 4,
+"season": [
+6,
+7,
+8,
+9
+]
+},
+{
+"name": "Céleri-rave",
+"ciqual": 20055,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"celeri"
+],
+"pieceName": "céleri-rave",
+"pieceWeight": 600,
+"shelfDays": 21,
+"season": [
+1,
+2,
+3,
+10,
+11,
+12
+]
+},
+{
+"name": "Fenouil",
+"ciqual": 20028,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "bulbe de fenouil",
+"pieceWeight": 250,
+"shelfDays": 7,
+"season": [
+5,
+6,
+7,
+8,
+9,
+10,
+11
+]
+},
+{
+"name": "Panais",
+"ciqual": 20181,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "panais",
+"pieceWeight": 150,
+"shelfDays": 14,
+"season": [
+1,
+2,
+3,
+10,
+11,
+12
+]
+},
+{
+"name": "Chou de Bruxelles",
+"ciqual": 20058,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "weight",
+"pieceName": "chou de Bruxelles",
+"pieceWeight": 15,
+"shelfDays": 7,
+"season": [
+1,
+2,
+10,
+11,
+12
+]
+},
+{
+"name": "Maïs doux (conserve)",
+"ciqual": 20066,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"maïs"
+],
+"packageQty": 140,
+"packageUnit": "g",
+"shelfDays": 3
+},
+{
+"name": "Gingembre frais",
+"ciqual": 11074,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "weight",
+"aliases": [
+"gingembre"
+],
+"pieceName": "morceau",
+"pieceWeight": 20,
+"shelfDays": 21
+},
+{
+"name": "Piment frais",
+"ciqual": 20151,
+"category": "legumes",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"piment rouge",
+"piment vert"
+],
+"pieceName": "piment",
+"pieceWeight": 15,
+"shelfDays": 10
+},
+{
+"name": "Persil",
+"ciqual": 11014,
+"category": "herbes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"persil plat"
+],
+"density": 0.25,
+"packageQty": 30,
+"packageUnit": "g",
+"shelfDays": 5
+},
+{
+"name": "Coriandre",
+"ciqual": 11094,
+"category": "herbes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"coriandre fraîche"
+],
+"density": 0.25,
+"packageQty": 30,
+"packageUnit": "g",
+"shelfDays": 5
+},
+{
+"name": "Basilic",
+"ciqual": 11033,
+"category": "herbes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"basilic frais"
+],
+"density": 0.25,
+"packageQty": 25,
+"packageUnit": "g",
+"shelfDays": 5,
+"season": [
+6,
+7,
+8,
+9
+]
+},
+{
+"name": "Ciboulette",
+"ciqual": 11003,
+"category": "herbes",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.25,
+"packageQty": 25,
+"packageUnit": "g",
+"shelfDays": 5,
+"season": [
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10
+]
+},
+{
+"name": "Menthe",
+"ciqual": 11027,
+"category": "herbes",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"menthe fraîche"
+],
+"density": 0.25,
+"packageQty": 25,
+"packageUnit": "g",
+"shelfDays": 5,
+"season": [
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"name": "Thym",
+"ciqual": 11038,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"thym séché"
+],
+"pieceName": "brin",
+"pieceWeight": 0.5,
+"density": 0.4,
+"packageQty": 20,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Laurier",
+"ciqual": 11053,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"feuille de laurier"
+],
+"pieceName": "feuille",
+"pieceWeight": 0.2,
+"packageQty": 10,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Citron",
+"ciqual": 13009,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "piece",
+"aliases": [
+"citron jaune"
+],
+"pieceName": "citron",
+"pieceWeight": 120,
+"shelfDays": 21
+},
+{
+"name": "Jus de citron",
+"ciqual": 2007,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "weight",
+"density": 1.03,
+"shelfDays": null
+},
+{
+"name": "Pomme",
+"ciqual": 13039,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "pomme",
+"pieceWeight": 150,
+"shelfDays": 30,
+"season": [
+1,
+2,
+3,
+4,
+8,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Poire",
+"ciqual": 13037,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "poire",
+"pieceWeight": 150,
+"shelfDays": 7,
+"season": [
+1,
+2,
+8,
+9,
+10,
+11,
+12
+]
+},
+{
+"name": "Banane",
+"ciqual": 13005,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "banane",
+"pieceWeight": 120,
+"shelfDays": 6
+},
+{
+"name": "Orange",
+"ciqual": 13034,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "orange",
+"pieceWeight": 200,
+"shelfDays": 21,
+"season": [
+1,
+2,
+3,
+4,
+12
+]
+},
+{
+"name": "Avocat",
+"ciqual": 13004,
+"category": "fruits",
+"diet": "vegan",
+"soldBy": "piece",
+"pieceName": "avocat",
+"pieceWeight": 150,
+"shelfDays": 4
+},
+{
+"name": "Riz basmati",
+"ciqual": 9119,
+"category": "feculents",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"riz",
+"riz thaï",
+"riz long",
+"riz blanc"
+],
+"density": 0.85,
+"packageQty": 1000,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Pâtes",
+"ciqual": 9810,
+"category": "feculents",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"spaghetti",
+"penne",
+"coquillettes",
+"tagliatelles",
+"fusilli",
+"macaroni",
+"linguine"
+],
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Semoule de couscous",
+"ciqual": 9681,
+"category": "feculents",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"semoule",
+"couscous"
+],
+"density": 0.75,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Boulgour",
+"ciqual": 9690,
+"category": "feculents",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.8,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Quinoa",
+"ciqual": 9340,
+"category": "feculents",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.8,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Farine de blé",
+"ciqual": 9435,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"farine"
+],
+"density": 0.55,
+"packageQty": 1000,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Fécule de maïs",
+"ciqual": 9510,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"maïzena",
+"maizena"
+],
+"density": 0.6,
+"packageQty": 400,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Chapelure",
+"ciqual": 7500,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.45,
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Nouilles aux œufs",
+"ciqual": 9863,
+"category": "feculents",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"nouilles",
+"nouilles chinoises"
+],
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Pâte brisée",
+"ciqual": 23410,
+"category": "epicerie",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"pâte à tarte"
+],
+"pieceName": "rouleau",
+"pieceWeight": 230,
+"packageQty": 1,
+"packageUnit": "pc",
+"shelfDays": 5
+},
+{
+"name": "Pois chiches (conserve)",
+"ciqual": 20532,
+"category": "legumineuses",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"pois chiches",
+"pois chiche"
+],
+"packageQty": 265,
+"packageUnit": "g",
+"shelfDays": 3
+},
+{
+"name": "Lentilles vertes",
+"ciqual": 20585,
+"category": "legumineuses",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"lentilles",
+"lentille verte"
+],
+"density": 0.85,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Lentilles corail",
+"ciqual": 20535,
+"category": "legumineuses",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"lentille corail"
+],
+"density": 0.85,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Haricots rouges (conserve)",
+"ciqual": 20524,
+"category": "legumineuses",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"haricots rouges",
+"haricot rouge"
+],
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": 3
+},
+{
+"name": "Filet de poulet",
+"ciqual": 36017,
+"category": "viandes",
+"diet": "meat",
+"soldBy": "piece",
+"aliases": [
+"poulet",
+"blanc de poulet",
+"escalope de poulet"
+],
+"pieceName": "filet",
+"pieceWeight": 150,
+"shelfDays": 2
+},
+{
+"name": "Cuisse de poulet",
+"ciqual": 36002,
+"category": "viandes",
+"diet": "meat",
+"soldBy": "piece",
+"aliases": [
+"cuisses de poulet"
+],
+"pieceName": "cuisse",
+"pieceWeight": 250,
+"shelfDays": 2
+},
+{
+"name": "Bœuf haché 5%",
+"ciqual": 6250,
+"category": "viandes",
+"diet": "meat",
+"soldBy": "package",
+"aliases": [
+"boeuf haché",
+"viande hachée",
+"steak haché",
+"bœuf haché"
+],
+"pieceName": "steak haché",
+"pieceWeight": 125,
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": 1
+},
+{
+"name": "Lardons",
+"ciqual": 28501,
+"category": "viandes",
+"diet": "meat",
+"soldBy": "package",
+"aliases": [
+"lardon"
+],
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": 3
+},
+{
+"name": "Jambon blanc",
+"ciqual": 28900,
+"category": "viandes",
+"diet": "meat",
+"soldBy": "package",
+"aliases": [
+"jambon",
+"jambon cuit"
+],
+"pieceName": "tranche",
+"pieceWeight": 45,
+"packageQty": 4,
+"packageUnit": "pc",
+"shelfDays": 3
+},
+{
+"name": "Saumon",
+"ciqual": 26036,
+"category": "poissons",
+"diet": "fish",
+"soldBy": "piece",
+"aliases": [
+"pavé de saumon",
+"filet de saumon"
+],
+"pieceName": "pavé",
+"pieceWeight": 125,
+"shelfDays": 2
+},
+{
+"name": "Thon au naturel",
+"ciqual": 26039,
+"category": "poissons",
+"diet": "fish",
+"soldBy": "package",
+"aliases": [
+"thon"
+],
+"packageQty": 140,
+"packageUnit": "g",
+"shelfDays": 2
+},
+{
+"name": "Œuf",
+"ciqual": 22000,
+"category": "oeufs",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"oeuf",
+"oeufs",
+"œufs"
+],
+"pieceName": "œuf",
+"pieceWeight": 55,
+"packageQty": 6,
+"packageUnit": "pc",
+"shelfDays": 28
+},
+{
+"name": "Tofu ferme",
+"ciqual": 20904,
+"category": "proteines-vegetales",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"tofu"
+],
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": 4
+},
+{
+"name": "Tofu fumé",
+"ciqual": 20912,
+"category": "proteines-vegetales",
+"diet": "vegan",
+"soldBy": "package",
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": 4
+},
+{
+"name": "Lait demi-écrémé",
+"ciqual": 19042,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"lait"
+],
+"density": 1.03,
+"packageQty": 1000,
+"packageUnit": "ml",
+"shelfDays": 5
+},
+{
+"name": "Boisson au soja",
+"ciqual": 18900,
+"category": "proteines-vegetales",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"lait de soja"
+],
+"density": 1.03,
+"packageQty": 1000,
+"packageUnit": "ml",
+"shelfDays": 5
+},
+{
+"name": "Crème fraîche épaisse",
+"ciqual": 19410,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"crème fraîche",
+"crème épaisse"
+],
+"density": 1.0,
+"packageQty": 200,
+"packageUnit": "ml",
+"shelfDays": 5
+},
+{
+"name": "Crème liquide",
+"ciqual": 19436,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"crème fleurette",
+"crème légère",
+"crème"
+],
+"density": 1.0,
+"packageQty": 200,
+"packageUnit": "ml",
+"shelfDays": 4
+},
+{
+"name": "Beurre",
+"ciqual": 16400,
+"category": "matieres-grasses",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"beurre doux"
+],
+"density": 0.95,
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": 60
+},
+{
+"name": "Emmental râpé",
+"ciqual": 12118,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"gruyère râpé",
+"fromage râpé",
+"emmental",
+"gruyère"
+],
+"density": 0.4,
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": 10
+},
+{
+"name": "Parmesan",
+"ciqual": 12120,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"parmigiano"
+],
+"density": 0.4,
+"packageQty": 100,
+"packageUnit": "g",
+"shelfDays": 30
+},
+{
+"name": "Mozzarella",
+"ciqual": 19590,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"pieceName": "boule",
+"pieceWeight": 125,
+"packageQty": 125,
+"packageUnit": "g",
+"shelfDays": 3
+},
+{
+"name": "Feta",
+"ciqual": 12061,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": 5
+},
+{
+"name": "Yaourt nature",
+"ciqual": 19593,
+"category": "laitiers",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"yaourt",
+"yogourt"
+],
+"pieceName": "pot",
+"pieceWeight": 125,
+"packageQty": 4,
+"packageUnit": "pc",
+"shelfDays": 15
+},
+{
+"name": "Lait de coco",
+"ciqual": 18041,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"crème de coco"
+],
+"density": 1.0,
+"packageQty": 400,
+"packageUnit": "ml",
+"shelfDays": 3
+},
+{
+"name": "Huile d'olive",
+"ciqual": 17270,
+"category": "matieres-grasses",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"huile"
+],
+"density": 0.92,
+"packageQty": 750,
+"packageUnit": "ml",
+"shelfDays": null
+},
+{
+"name": "Huile de tournesol",
+"ciqual": 17440,
+"category": "matieres-grasses",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"huile neutre"
+],
+"density": 0.92,
+"packageQty": 1000,
+"packageUnit": "ml",
+"shelfDays": null
+},
+{
+"name": "Huile de sésame",
+"ciqual": 17400,
+"category": "matieres-grasses",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.92,
+"packageQty": 250,
+"packageUnit": "ml",
+"shelfDays": null
+},
+{
+"name": "Tomates pelées (conserve)",
+"ciqual": 20048,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"tomates concassées",
+"tomates pelées",
+"pulpe de tomate"
+],
+"packageQty": 400,
+"packageUnit": "g",
+"shelfDays": 4
+},
+{
+"name": "Coulis de tomate",
+"ciqual": 20260,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"passata",
+"purée de tomate",
+"sauce tomate nature"
+],
+"density": 1.05,
+"packageQty": 500,
+"packageUnit": "g",
+"shelfDays": 4
+},
+{
+"name": "Concentré de tomate",
+"ciqual": 20068,
+"category": "condiments",
+"diet": "vegan",
+"soldBy": "package",
+"density": 1.1,
+"packageQty": 150,
+"packageUnit": "g",
+"shelfDays": 30
+},
+{
+"name": "Bouillon de légumes",
+"ciqual": 25948,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"bouillon",
+"bouillon cube"
+],
+"density": 1.0,
+"packageQty": 6000,
+"packageUnit": "ml",
+"shelfDays": null
+},
+{
+"name": "Vinaigre de vin",
+"ciqual": 11220,
+"category": "condiments",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"vinaigre"
+],
+"density": 1.0,
+"packageQty": 500,
+"packageUnit": "ml",
+"shelfDays": null
+},
+{
+"name": "Moutarde",
+"ciqual": 11013,
+"category": "condiments",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"moutarde de dijon"
+],
+"density": 1.0,
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": 90
+},
+{
+"name": "Sauce soja",
+"ciqual": 11104,
+"category": "condiments",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"soja"
+],
+"density": 1.15,
+"packageQty": 250,
+"packageUnit": "ml",
+"shelfDays": null
+},
+{
+"name": "Pesto",
+"ciqual": 11179,
+"category": "condiments",
+"diet": "vegetarian",
+"soldBy": "package",
+"aliases": [
+"pesto vert"
+],
+"density": 1.0,
+"packageQty": 190,
+"packageUnit": "g",
+"shelfDays": 7
+},
+{
+"name": "Olives noires",
+"ciqual": 13032,
+"category": "condiments",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"olive noire"
+],
+"pieceName": "olive",
+"pieceWeight": 4,
+"packageQty": 150,
+"packageUnit": "g",
+"shelfDays": 14
+},
+{
+"name": "Miel",
+"ciqual": 31008,
+"category": "epicerie",
+"diet": "vegetarian",
+"soldBy": "package",
+"density": 1.4,
+"packageQty": 250,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Sucre",
+"ciqual": 31016,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"sucre en poudre"
+],
+"density": 0.85,
+"packageQty": 1000,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Cacahuètes",
+"ciqual": 15053,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"arachides",
+"cacahuète"
+],
+"density": 0.6,
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Graines de sésame",
+"ciqual": 15010,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"sésame"
+],
+"density": 0.6,
+"packageQty": 100,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Noix de cajou",
+"ciqual": 15054,
+"category": "epicerie",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"cajou"
+],
+"density": 0.55,
+"packageQty": 200,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Sel",
+"ciqual": 11058,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"sel fin",
+"fleur de sel"
+],
+"density": 1.2,
+"packageQty": 1000,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Poivre noir",
+"ciqual": 11015,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"poivre"
+],
+"density": 0.5,
+"packageQty": 50,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Cumin",
+"ciqual": 11042,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.5,
+"packageQty": 40,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Curry en poudre",
+"ciqual": 11005,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"curry"
+],
+"density": 0.5,
+"packageQty": 40,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Paprika",
+"ciqual": 11049,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"paprika fumé"
+],
+"density": 0.5,
+"packageQty": 40,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Curcuma",
+"ciqual": 11089,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.5,
+"packageQty": 40,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Piment de Cayenne",
+"ciqual": 11088,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"piment en poudre",
+"chili en poudre"
+],
+"density": 0.5,
+"packageQty": 40,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Herbes de Provence",
+"ciqual": 11060,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.3,
+"packageQty": 30,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Noix de muscade",
+"ciqual": 11048,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"aliases": [
+"muscade"
+],
+"density": 0.5,
+"packageQty": 30,
+"packageUnit": "g",
+"shelfDays": null
+},
+{
+"name": "Garam masala",
+"ciqual": null,
+"category": "epices",
+"diet": "vegan",
+"soldBy": "package",
+"density": 0.5,
+"packageQty": 40,
+"packageUnit": "g",
+"shelfDays": null
+}
+]

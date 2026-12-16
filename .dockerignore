@@ -1,0 +1,11 @@
+node_modules
+build
+.svelte-kit
+data
+.env
+*.db
+*.db-*
+.git
+tests
+docs
+README.md

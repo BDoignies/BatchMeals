@@ -1,0 +1,22 @@
+services:
+  meals:
+    build: .
+    image: meals:latest
+    container_name: meals
+    restart: unless-stopped
+    # Must own the ./data folder on the host (TrueNAS "apps" user is 568:568).
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ${DATA_PATH:-./data}:/data
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Définissez APP_PASSWORD dans .env}
+      TZ: ${TZ:-Europe/Paris}
+      # Behind a reverse proxy: lets the login lockout see the real client IP.
+      ADDRESS_HEADER: ${ADDRESS_HEADER:-}
+      XFF_DEPTH: ${XFF_DEPTH:-1}
+      # Allow importing recipes from addresses on your own network (e.g. another self-hosted app).
+      ALLOW_PRIVATE_IMPORT: ${ALLOW_PRIVATE_IMPORT:-false}
+      # Set to false to start with an empty database (no starter recipes/ingredients).
+      SEED: ${SEED:-true}

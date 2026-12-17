@@ -5,7 +5,7 @@ import { parseOption, type ParseContext } from './ingredient-parser';
 import { formatNumber, normalize, parseDuration } from './text';
 import { unitLabel } from './units';
 
-export type RecipeDraft = Omit<Recipe, 'id' | 'favorite' | 'createdAt' | 'updatedAt'>;
+export type RecipeDraft = Omit<Recipe, 'id' | 'favorite' | 'photo' | 'createdAt' | 'updatedAt'>;
 
 export interface ParsedRecipe {
 	recipe: RecipeDraft;

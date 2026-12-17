@@ -3,6 +3,7 @@
 	import type { Timeline, TimelineEntry } from '#lib/cooking';
 	import { startTimer } from '#lib/timers.svelte';
 	import { formatMinutes } from '#lib/text';
+	import StepText from './StepText.svelte';
 
 	let {
 		timeline,
@@ -96,7 +97,7 @@
 			<div class="body">
 				<button class="step" onclick={() => toggle(e)}>
 					<span class="dish">{e.sectionName}</span>
-					<span>{e.text}</span>
+					<StepText parts={e.parts} />
 					{#if e.source === 'estimate'}<span class="tiny muted"> · ≈ {formatMinutes(e.handsOnEnd - e.start)}</span>{/if}
 				</button>
 				{#if e.wait > 0}

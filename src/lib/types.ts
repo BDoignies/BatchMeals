@@ -104,6 +104,8 @@ export interface Recipe {
 	/** null = cannot be frozen. */
 	freezerDays: number | null;
 	favorite: boolean;
+	/** Photo, as a path inside the data folder ("photos/r12-1a2b3c4d.jpg"); served at "/" + photo. */
+	photo?: string | null;
 	createdAt?: string;
 	updatedAt?: string;
 }
@@ -154,6 +156,15 @@ export interface ShoppingItem {
 	category: Category;
 	/** Shopping trip this item belongs to (generated items); null: any time. */
 	buyOn: string | null;
+	/** Dishes of the plan it is bought for (generated items). */
+	sources: ShoppingSource[];
+}
+
+export interface ShoppingSource {
+	recipeId: number;
+	name: string;
+	/** Cooking day. */
+	date: string;
 }
 
 export interface AlgoWeights {

@@ -26,8 +26,13 @@ from web links).
   allows it), and dynamic tags: *de saison*, *hors saison*, *batch*, *se congèle*, easiness.
 - **Easiness** from *active* time only (oven, simmering and resting are free): 5 levels, sub-recipes included.
 - Serving scaler, variant chips, favourites, duplication, export.
+- **Photos**: one per recipe, taken or picked from the phone (shrunk to 1600 px in the browser before upload),
+  shown on the recipe page and as thumbnails in the lists; readable offline once seen.
 - **Cooking mode**: screen kept awake, bigger text, tickable ingredients and steps, sub-recipes to prepare first,
-  and one-tap timers for every duration found in a step ("cuire 25 min").
+  and one-tap timers for every duration found in a step ("cuire 25 min"). The first time a step mentions an
+  ingredient ("Émincer les oignons"), the quantity needed for the portions cooked is shown next to it. When the
+  text already gives a quantity ("200 g de farine"), only the factor is shown if you cook more or fewer portions
+  than written (×2); "la moitié du beurre" shows the total ("sur 50 g").
 
 **Planning**
 - Week view with per-day calories/protein and a one-line summary of the week; meals are grouped in **batches**
@@ -63,8 +68,9 @@ from web links).
 - Kitchen stock with expiry dates (pre-filled from each food's shelf life), easy to edit, and a global switch to
   ignore it.
 - Shopping list generated from the plan minus stock still good on each cooking day, rounded to what you actually
-  buy (pieces, packages), split by shopping trip when fresh food must be bought later, grouped by aisle; manual
-  items; ticked items can be moved into the stock in one tap.
+  buy (pieces, packages), split by shopping trip when fresh food must be bought later, grouped by aisle; each
+  item says which dishes it is for (and their cooking day); manual items; ticked items can be moved into the
+  stock in one tap.
 - Marking a batch as cooked can deduct its ingredients from the stock (always confirmable).
 
 **Ingredients**
@@ -130,13 +136,16 @@ app is reachable from the internet; a VPN is even better.
 
 ### Backup & restore
 
-Everything lives in `data/meals.db` (SQLite, WAL mode).
+Everything lives in `data/`: the database `data/meals.db` (SQLite, WAL mode) and the recipe photos in
+`data/photos/` (the database stores each photo's path relative to `data/`).
 
-- **From the app**: *Plus → Importer / exporter → Sauvegarde complète* downloads a consistent copy, safe while the
-  app runs. The JSON export (recipes + ingredients) is a portable alternative that can be re-imported anywhere.
+- **From the app**: *Plus → Importer / exporter → Sauvegarde complète* downloads a consistent copy of the database,
+  safe while the app runs; it does **not** contain the photos (copy `data/photos/` too). The JSON export (recipes +
+  ingredients) is a portable alternative that can be re-imported anywhere.
 - **From the NAS**: include the `data` folder in your snapshots / replication tasks. A file copy is consistent only
   when the container is stopped (or copy `meals.db`, `meals.db-wal` and `meals.db-shm` together from a snapshot).
-- **Restore**: stop the container, replace `data/meals.db`, delete `meals.db-wal` / `meals.db-shm`, start again.
+- **Restore**: stop the container, replace `data/meals.db` (and `data/photos/`), delete `meals.db-wal` /
+  `meals.db-shm`, start again.
 
 ### Update
 
@@ -267,5 +276,5 @@ interface FoodCandidate {
   alias so the next imports match it. Quantities are kept as written and converted with the target's density and
   piece weight.
 - Seasons are for metropolitan France; times taken from websites are often approximate.
-- One user only (by design). No photos (by design).
+- One user only (by design). One photo per recipe.
 - Offline mode is read-only.

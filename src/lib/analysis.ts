@@ -322,6 +322,7 @@ export interface RecipeSummary {
 	fridgeDays: number | null;
 	freezerDays: number | null;
 	favorite: boolean;
+	photo: string | null;
 	foodIds: number[];
 }
 
@@ -345,6 +346,7 @@ export function summarize(recipe: Recipe, ctx: AnalysisContext, month: number): 
 	return {
 		id: recipe.id,
 		name: recipe.name,
+		photo: recipe.photo ?? null,
 		kind: recipe.kind,
 		servings: recipe.servings,
 		activeMinutes: recipe.activeMinutes,

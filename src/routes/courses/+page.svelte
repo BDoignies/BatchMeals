@@ -116,6 +116,11 @@
 							<span class="lbl">{it.label}</span>
 							{#if qtyText(it)}<span class="small muted"> · {qtyText(it)}</span>{/if}
 							{#if it.quantity === null && !it.manual}<span class="chip red tiny">quantité inconnue</span>{/if}
+							{#if it.sources?.length}
+								<span class="src tiny muted">
+									pour {#each it.sources as s, i}{i ? ', ' : ''}<a href="/recettes/{s.recipeId}">{s.name}</a> <span class="when">({formatDate(s.date)})</span>{/each}
+								</span>
+							{/if}
 						</span>
 					</label>
 					<button class="icon-btn" onclick={() => remove(it)} aria-label="Supprimer">✕</button>
@@ -157,5 +162,16 @@
 	}
 	.actions {
 		margin-top: 1rem;
+	}
+	.src {
+		display: block;
+		margin-top: 0.1rem;
+	}
+	.src a {
+		color: inherit;
+		text-decoration: underline dotted;
+	}
+	.src .when {
+		white-space: nowrap;
 	}
 </style>

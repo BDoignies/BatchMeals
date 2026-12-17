@@ -186,10 +186,11 @@ export function deleteBatch(id: number) {
 }
 
 /** Needs of each pending batch, dated by its cooking day (today at the earliest); `ref` is the batch id. */
-export function pendingDemands(): { demands: Demand[]; unknown: string[]; batches: Batch[] } {
+export function pendingDemands(): { demands: Demand[]; unknown: string[]; unknownRefs: Map<string, Set<number>>; batches: Batch[] } {
 	const ctx = getContext();
 	const demands: Demand[] = [];
 	const unknown: string[] = [];
+	const unknownRefs = new Map<string, Set<number>>();
 	const now = today();
 	const batches = pendingBatches();
 	for (const b of batches) {
@@ -199,8 +200,9 @@ export function pendingDemands(): { demands: Demand[]; unknown: string[]; batche
 		const date = b.cookDate < now ? now : b.cookDate;
 		for (const [foodId, grams] of flat.grams) demands.push({ date, foodId, grams, ref: b.id });
 		unknown.push(...flat.unknown);
+		for (const name of flat.unknown) (unknownRefs.get(name) ?? unknownRefs.set(name, new Set()).get(name)!).add(b.id);
 	}
-	return { demands, unknown: [...new Set(unknown)], batches };
+	return { demands, unknown: [...new Set(unknown)], unknownRefs, batches };
 }
 
 /** Total needs of all pending batches. */

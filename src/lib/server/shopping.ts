@@ -3,7 +3,7 @@ import { getContext } from './cache';
 import { addInventory, stockByFood } from './inventory';
 import { pendingDemands } from './plan';
 import { getSettings } from './settings';
-import type { Category, ShoppingItem, Unit } from '#lib/types';
+import type { Category, ShoppingItem, ShoppingSource, Unit } from '#lib/types';
 import { buyWithinDays, purchaseFor } from '#lib/purchase';
 import { roundGrams } from '#lib/units';
 import { allocateStock, planTrips, type StockLot, type Trip } from '#lib/freshness';
@@ -19,6 +19,17 @@ interface Row {
 	manual: number;
 	position: number;
 	buy_on: string | null;
+	sources: string | null;
+}
+
+function parseSources(json: string | null): ShoppingSource[] {
+	if (!json) return [];
+	try {
+		const v = JSON.parse(json);
+		return Array.isArray(v) ? v : [];
+	} catch {
+		return [];
+	}
 }
 
 export function listShopping(): ShoppingItem[] {
@@ -32,6 +43,7 @@ export function listShopping(): ShoppingItem[] {
 		checked: !!r.checked,
 		manual: !!r.manual,
 		buyOn: r.buy_on,
+		sources: parseSources(r.sources),
 		category: (r.food_id ? ctx.foods.get(r.food_id)?.category : 'autres') ?? ('autres' as Category)
 	}));
 }
@@ -49,10 +61,17 @@ export interface SpoiledItem {
  * fresh food is bought at most its keeping time (shelfDays) before cooking. With a single shopping trip
  * (settings.shoppingMode 'once', today), what would no longer be fresh is listed in `spoiled`.
  */
-export function shoppingPlan(firstDay = today()): { trips: Trip[]; spoiled: SpoiledItem[]; unknown: string[] } {
+export function shoppingPlan(firstDay = today()): {
+	trips: Trip[];
+	spoiled: SpoiledItem[];
+	unknown: string[];
+	/** Dishes (batch id → recipe and cooking day) the trips and unknown items refer to. */
+	sources: (refs: Iterable<number> | undefined) => ShoppingSource[];
+	unknownRefs: Map<string, Set<number>>;
+} {
 	const ctx = getContext();
 	const settings = getSettings();
-	const { demands, unknown, batches } = pendingDemands();
+	const { demands, unknown, unknownRefs, batches } = pendingDemands();
 	const stock = new Map<number, StockLot[]>();
 	if (settings.useInventory) for (const [id, list] of stockByFood()) stock.set(id, list.map((e) => ({ grams: e.grams, expiresOn: e.expiresOn })));
 	const { missing } = allocateStock(demands, stock);
@@ -67,9 +86,21 @@ export function shoppingPlan(firstDay = today()): { trips: Trip[]; spoiled: Spoi
 		firstDay
 	);
 	const byId = new Map(batches.map((b) => [b.id, b]));
+	const sources = (refs: Iterable<number> | undefined): ShoppingSource[] => {
+		const out = new Map<string, ShoppingSource>();
+		for (const ref of refs ?? []) {
+			const b = byId.get(ref);
+			const r = b && ctx.recipes.get(b.recipeId);
+			if (!b || !r) continue;
+			out.set(`${r.id}|${b.cookDate}`, { recipeId: r.id, name: r.name, date: b.cookDate });
+		}
+		return [...out.values()].sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+	};
 	return {
 		trips,
 		unknown,
+		unknownRefs,
+		sources,
 		spoiled: spoiled.map((sp) => ({
 			name: ctx.foods.get(sp.foodId)?.name ?? '?',
 			recipeName: ctx.recipes.get(byId.get(sp.ref)?.recipeId ?? 0)?.name ?? '?',
@@ -96,7 +127,9 @@ export function generateShopping(): { added: number; trips: string[]; spoiled: S
 	let added = 0;
 	d.transaction(() => {
 		d.prepare('DELETE FROM shopping WHERE manual = 0').run();
-		const ins = d.prepare('INSERT INTO shopping (food_id, label, quantity, unit, checked, manual, position, buy_on) VALUES (?, ?, ?, ?, ?, 0, ?, ?)');
+		const ins = d.prepare(
+			'INSERT INTO shopping (food_id, label, quantity, unit, checked, manual, position, buy_on, sources) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)'
+		);
 		let pos = 0;
 		for (const trip of plan.trips)
 			for (const [foodId, need] of trip.items) {
@@ -104,11 +137,13 @@ export function generateShopping(): { added: number; trips: string[]; spoiled: S
 				if (!food) continue;
 				const p = purchaseFor(food, need);
 				const qty = p.unit === 'g' ? roundGrams(p.count) : p.count;
-				ins.run(foodId, food.name, qty, p.unit, previous.get(key(foodId, food.name, trip.date)) ? 1 : 0, pos++, trip.date);
+				const src = JSON.stringify(plan.sources(trip.refs.get(foodId)));
+				ins.run(foodId, food.name, qty, p.unit, previous.get(key(foodId, food.name, trip.date)) ? 1 : 0, pos++, trip.date, src);
 				added++;
 			}
 		for (const name of plan.unknown) {
-			ins.run(null, name, null, null, previous.get(key(null, name, firstTrip)) ? 1 : 0, pos++, firstTrip);
+			const src = JSON.stringify(plan.sources(plan.unknownRefs.get(name)));
+			ins.run(null, name, null, null, previous.get(key(null, name, firstTrip)) ? 1 : 0, pos++, firstTrip, src);
 			added++;
 		}
 	})();

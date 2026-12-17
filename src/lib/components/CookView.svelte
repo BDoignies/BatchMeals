@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { CookSection } from '#lib/cooking';
-	import { stepDurations } from '#lib/cooking';
+	import { markQuantities, stepDurations } from '#lib/cooking';
+	import StepText from './StepText.svelte';
 	import { startTimer } from '#lib/timers.svelte';
 	import { formatMinutes, formatNumber } from '#lib/text';
 
@@ -80,7 +81,7 @@
 					{@const key = `${s.key}:s${i}`}
 					<li class:done={done.has(key)}>
 						<button class="step" onclick={() => toggle(key)}>
-							<span class="num">{i + 1}</span><span>{step}</span>
+							<span class="num">{i + 1}</span><StepText parts={markQuantities(s, i, step)} />
 						</button>
 						{#each stepDurations(s.rawSteps?.[i] ?? step) as m}
 							<button class="timer-btn" onclick={() => startTimer(`${s.name} · étape ${i + 1}`, m)}>⏱ {formatMinutes(m)}</button>

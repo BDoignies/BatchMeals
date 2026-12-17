@@ -10,6 +10,8 @@ import { version } from '$app/env';
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const STATIC = `static-${version}`;
 const PAGES = `pages-${version}`;
+// photos never change under a given name: kept across versions
+const PHOTOS = 'photos';
 const abs = (p: string) => (p.startsWith('/') ? p : '/' + p);
 const PRECACHE = [...immutable.map((f) => abs(f.path)), ...assets.map((f) => abs(f.path))];
 
@@ -26,7 +28,7 @@ sw.addEventListener('activate', (event) => {
 	event.waitUntil(
 		caches
 			.keys()
-			.then((keys) => Promise.all(keys.filter((k) => k !== STATIC && k !== PAGES).map((k) => caches.delete(k))))
+			.then((keys) => Promise.all(keys.filter((k) => k !== STATIC && k !== PAGES && k !== PHOTOS).map((k) => caches.delete(k))))
 			.then(() => sw.clients.claim())
 	);
 });
@@ -41,6 +43,20 @@ sw.addEventListener('fetch', (event) => {
 
 	if (PRECACHE.includes(url.pathname)) {
 		event.respondWith(caches.match(req).then((r) => r ?? fetch(req)));
+		return;
+	}
+
+	// recipe photos: from the cache once seen (readable offline)
+	if (url.pathname.startsWith('/photos/')) {
+		event.respondWith(
+			caches.open(PHOTOS).then(async (cache) => {
+				const hit = await cache.match(req);
+				if (hit) return hit;
+				const res = await fetch(req);
+				if (res.ok && !res.redirected && (res.headers.get('content-type') ?? '').startsWith('image/')) cache.put(req, res.clone());
+				return res;
+			})
+		);
 		return;
 	}
 

@@ -9,6 +9,7 @@
 	import { addDays, formatDate, formatMinutes, formatNumber, today, MONTHS_SHORT_FR } from '#lib/text';
 	import { api, act } from '#lib/client';
 	import { toast } from '#lib/toast.svelte';
+	import { uploadRecipePhoto } from '#lib/photo';
 	import NutritionPanel from '#lib/components/NutritionPanel.svelte';
 	import Sheet from '#lib/components/Sheet.svelte';
 	import type { IngredientOption, Slot, SubChoices } from '#lib/types';
@@ -131,7 +132,7 @@
 		invalidateAll();
 	}
 	async function duplicate() {
-		const { id: _id, favorite: _f, createdAt: _c, updatedAt: _u, ...rest } = r;
+		const { id: _id, favorite: _f, photo: _p, createdAt: _c, updatedAt: _u, ...rest } = r;
 		const res = await act(() => api<{ id: number }>('POST', '/api/recipes', { ...rest, name: r.name + ' (copie)' }));
 		if (res) goto(`/recettes/${res.id}/modifier`);
 	}
@@ -140,6 +141,24 @@
 		const res = await act(() => api('DELETE', `/api/recipes/${r.id}`));
 		if (res) goto('/recettes');
 	}
+	let uploading = $state(false);
+	async function pickPhoto(e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		input.value = '';
+		if (!file) return;
+		uploading = true;
+		try {
+			const ok = await act(() => uploadRecipePhoto(r.id, file), 'Photo enregistrée');
+			if (ok) invalidateAll();
+		} finally {
+			uploading = false;
+		}
+	}
+	async function removePhoto() {
+		if (!confirm('Retirer la photo ?')) return;
+		if ((await act(() => api('DELETE', `/api/recipes/${r.id}/photo`))) !== undefined) invalidateAll();
+	}
 	const dietLabel = (d: string) => DIETS.find((x) => x.value === d)?.label ?? d;
 	const monthsText = (m: number[]) => m.map((x) => MONTHS_SHORT_FR[x - 1]).join(', ');
 </script>
@@ -147,6 +166,15 @@
 <svelte:head><title>{r.name} · Repas</title></svelte:head>
 
 <a href="/recettes" class="back muted small">← Recettes</a>
+{#if r.photo}
+	<figure class="photo">
+		<img src="/{r.photo}" alt={r.name} />
+		<div class="photo-actions">
+			<label class="btn small">{uploading ? 'Envoi…' : '📷 Changer'}<input type="file" accept="image/*" hidden disabled={uploading} onchange={pickPhoto} /></label>
+			<button class="btn small" onclick={removePhoto}>Retirer</button>
+		</div>
+	</figure>
+{/if}
 <div class="head">
 	<h1>{r.name}</h1>
 	<button class="icon-btn fav" class:on={r.favorite} onclick={toggleFav} aria-label="Favori">{r.favorite ? '★' : '☆'}</button>
@@ -180,6 +208,9 @@
 	<button class="btn primary" onclick={() => (planOpen = true)}>📅 Planifier</button>
 	<button class="btn" onclick={addToShopping}>🛒 Aux courses</button>
 	<a class="btn" href="/recettes/{r.id}/modifier">✏️ Modifier</a>
+	{#if !r.photo}
+		<label class="btn">{uploading ? 'Envoi…' : '📷 Photo'}<input type="file" accept="image/*" hidden disabled={uploading} onchange={pickPhoto} /></label>
+	{/if}
 </div>
 
 <div class="cols">
@@ -311,6 +342,29 @@
 	.back {
 		display: inline-block;
 		margin-bottom: 0.4rem;
+	}
+	.photo {
+		position: relative;
+		margin: 0.4rem 0 0.6rem;
+	}
+	.photo img {
+		display: block;
+		width: 100%;
+		max-height: 360px;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
+		background: var(--surface-2);
+	}
+	.photo-actions {
+		position: absolute;
+		right: 0.5rem;
+		bottom: 0.5rem;
+		display: flex;
+		gap: 0.35rem;
+	}
+	.photo-actions .btn {
+		background: rgb(255 255 255 / 85%);
+		color: #222;
 	}
 	.head {
 		display: flex;

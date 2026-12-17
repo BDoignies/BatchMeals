@@ -1,5 +1,6 @@
 import { getDb } from './db';
 import { invalidate } from './cache';
+import { removePhotoFile, writePhotoFile } from './photos';
 import type { IngredientLine, Recipe, RecipeKind } from '#lib/types';
 import type { RecipeDraft } from '#lib/textformat';
 
@@ -17,6 +18,7 @@ interface RecipeRow {
 	steps: string;
 	notes: string;
 	source_url: string | null;
+	photo: string | null;
 	fridge_days: number | null;
 	freezer_days: number | null;
 	favorite: number;
@@ -42,6 +44,7 @@ function toRecipe(r: RecipeRow): Recipe {
 		fridgeDays: r.fridge_days,
 		freezerDays: r.freezer_days,
 		favorite: !!r.favorite,
+		photo: r.photo,
 		createdAt: r.created_at,
 		updatedAt: r.updated_at
 	};
@@ -162,7 +165,28 @@ export function recipesUsingFood(id: number): Recipe[] {
 export function deleteRecipe(id: number) {
 	const users = recipesUsingRecipe(id);
 	if (users.length) throw new Error(`Utilisée dans : ${users.map((r) => r.name).join(', ')}`);
+	const photo = getRecipe(id)?.photo;
 	getDb().prepare('DELETE FROM recipes WHERE id = ?').run(id);
+	if (photo) removePhotoFile(photo);
+	invalidate();
+}
+
+/** Store a photo of a recipe (JPEG, PNG or WebP bytes), replacing the previous one. Returns its path. */
+export function setRecipePhoto(id: number, bytes: Uint8Array): string {
+	const old = getRecipe(id);
+	if (!old) throw new Error('Recette introuvable');
+	const rel = writePhotoFile(`r${id}`, bytes);
+	getDb().prepare('UPDATE recipes SET photo = ? WHERE id = ?').run(rel, id);
+	if (old.photo && old.photo !== rel) removePhotoFile(old.photo);
+	invalidate();
+	return rel;
+}
+
+export function removeRecipePhoto(id: number) {
+	const old = getRecipe(id);
+	if (!old) throw new Error('Recette introuvable');
+	getDb().prepare('UPDATE recipes SET photo = NULL WHERE id = ?').run(id);
+	if (old.photo) removePhotoFile(old.photo);
 	invalidate();
 }
 

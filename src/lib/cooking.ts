@@ -3,6 +3,7 @@
 import type { Recipe, Variant } from './types';
 import { normalizeVariant, optionLabel, subRecipePortions, subVariant, type AnalysisContext } from './analysis';
 import { describeQuantity } from './units';
+import { formatNumber } from './text';
 
 export interface CookRoot {
 	recipe: Recipe;
@@ -20,6 +21,8 @@ export interface CookIngredient {
 	/** Ingredient made by another section of the plan. */
 	recipeId: number | null;
 	optional: boolean;
+	/** Folded names it may be called in the steps ("oignon jaune", "oignon"…), see `markQuantities`. */
+	keys: string[];
 }
 
 export interface CookSection {
@@ -40,6 +43,10 @@ export interface CookSection {
 	notes: string;
 	activeMinutes: number;
 	passiveMinutes: number;
+	/** Portions cooked / portions the recipe is written for (quantities in the text are for the latter). */
+	scale: number;
+	/** Per ingredient: index of the step that first mentions it, or -1. */
+	firstMention: number[];
 }
 
 export function scaledActive(recipe: Recipe, portions: number): number {
@@ -57,7 +64,11 @@ function ingredientsOf(recipe: Recipe, variant: Variant, portions: number, ctx: 
 		if (!o) return;
 		const food = o.foodId ? (ctx.foods.get(o.foodId) ?? null) : null;
 		const q = describeQuantity(o.quantity === null ? null : o.quantity * scale, o.unit, food);
+		const names = [optionLabel(line, c, ctx), o.name ?? ''];
+		if (food) names.push(food.name, ...food.aliases);
+		if (o.recipeId) names.push(ctx.recipes.get(o.recipeId)?.name ?? '');
 		out.push({
+			keys: ingredientKeys(names),
 			name: optionLabel(line, c, ctx),
 			main: q.main,
 			hint: q.hint,
@@ -115,7 +126,9 @@ export function cookPlan(roots: CookRoot[], ctx: AnalysisContext): CookSection[]
 			rawSteps: recipe.steps,
 			notes: recipe.notes,
 			activeMinutes: scaledActive(recipe, portions),
-			passiveMinutes: recipe.passiveMinutes
+			passiveMinutes: recipe.passiveMinutes,
+			scale: portions / (recipe.servings || 1),
+			firstMention: []
 		});
 	}
 	roots.forEach((r, i) => {
@@ -134,10 +147,181 @@ export function cookPlan(roots: CookRoot[], ctx: AnalysisContext): CookSection[]
 			rawSteps: r.recipe.steps,
 			notes: r.recipe.notes,
 			activeMinutes: scaledActive(r.recipe, r.portions),
-			passiveMinutes: r.recipe.passiveMinutes
+			passiveMinutes: r.recipe.passiveMinutes,
+			scale: r.portions / (r.recipe.servings || 1),
+			firstMention: []
 		});
 	});
+	for (const s of sections) {
+		pruneKeys(s.ingredients);
+		s.firstMention = s.ingredients.map((ing) => s.steps.findIndex((step) => findMention({ ...fold(step), original: step }, ing.keys) !== null));
+	}
 	return sections;
+}
+
+// ----- Quantities in the steps -----
+// The first time a step mentions an ingredient ("Émincer les oignons"), the quantity needed is shown next to
+// it, unless the text gives one already ("2 oignons", "200 g de farine"); then, when cooking more or fewer
+// portions than written, only the factor is shown. "La moitié du beurre" shows the total ("sur 50 g").
+
+/** Part of a step as displayed: text, then the quantity of the ingredient it ends with, if any. */
+export interface StepPart {
+	text: string;
+	qty?: string;
+	title?: string;
+}
+
+/** Lower case, no accents, straight apostrophes; `pos[i]` is the index in the original of folded char i. */
+function fold(s: string): { text: string; pos: number[] } {
+	let text = '';
+	const pos: number[] = [];
+	for (let i = 0; i < s.length; i++) {
+		const c = s[i];
+		let b: string;
+		if (c === 'œ' || c === 'Œ') b = 'oe';
+		else if (c === 'æ' || c === 'Æ') b = 'ae';
+		else if (/[’`´]/.test(c)) b = "'";
+		else b = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+		for (const x of b) {
+			text += x;
+			pos.push(i);
+		}
+	}
+	return { text, pos };
+}
+
+/** Words too generic to name an ingredient on their own. */
+const GENERIC = new Set(
+	(
+		'filet filets poudre frais fraiche fraiches conserve surgele surgeles entier entiere entiers moulu moulue seche seches sechee ' +
+		'blanc blanche rouge vert verte jaune noir noire brun brune doux douce fort forte fin fine gros grosse petit petite maison achete ' +
+		'fait faite liquide nature demi gousse gousses feuille feuilles brin brins tranche tranches morceaux bouquet cuit cuite cuits ' +
+		'hache hachee haches rape rapee rapes emince emincee coupe coupee battu pele pelee pelees concasse concassee egoutte fume fumee ' +
+		'ecreme ecremee jus sec vin bio pur'
+	).split(' ')
+);
+
+/** Lower-case names (accents kept, see `findMention`) and their significant words, prefixed with "~". */
+function ingredientKeys(names: string[]): string[] {
+	const full = new Set<string>();
+	const words = new Set<string>();
+	for (const n of names) {
+		const f = n
+			.replace(/\([^)]*\)/g, ' ')
+			.toLowerCase()
+			.replace(/œ/g, 'oe')
+			.replace(/æ/g, 'ae')
+			.replace(/[’`´]/g, "'")
+			.replace(/[^\p{L}0-9' -]+/gu, ' ')
+			.replace(/\s+/g, ' ')
+			.trim();
+		if (!f) continue;
+		full.add(f);
+		for (const w of f.split(/[ '-]+/)) if (w.length >= 3 && !GENERIC.has(fold(w).text)) words.add(w);
+	}
+	return [...full, ...[...words].filter((w) => !full.has(w)).map((w) => '~' + w)];
+}
+
+/** Single-word keys shared by several ingredients of a dish, or equal to another one's name, are dropped. */
+function pruneKeys(ings: CookIngredient[]) {
+	const count = new Map<string, number>();
+	const fullNames = new Set<string>();
+	for (const ing of ings)
+		for (const k of ing.keys) {
+			if (k.startsWith('~')) count.set(k, (count.get(k) ?? 0) + 1);
+			else fullNames.add(k);
+		}
+	for (const ing of ings) ing.keys = ing.keys.filter((k) => !k.startsWith('~') || (count.get(k) === 1 && !fullNames.has(k.slice(1))));
+}
+
+const regexCache = new Map<string, RegExp>();
+function keyRegex(key: string): RegExp {
+	let re = regexCache.get(key);
+	if (!re) {
+		const body = fold(key.replace(/^~/, ''))
+			.text
+			.split(/[ '-]+/)
+			.map((w) => (w.length > 4 ? w.replace(/(s|x)$/, '') : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:s|x|es)?')
+			.join("[\\s'-]+");
+		re = new RegExp(`(?<![a-z0-9])${body}(?![a-z0-9])`, 'g');
+		regexCache.set(key, re);
+	}
+	re.lastIndex = 0;
+	return re;
+}
+
+/** First mention of one of the keys in folded text (the longest key wins at a given place). */
+function findMention(t: { text: string; original?: string; pos?: number[] }, keys: string[]): { start: number; end: number } | null {
+	let best: { start: number; end: number } | null = null;
+	for (const k of keys) {
+		const re = keyRegex(k);
+		let m: RegExpExecArray | null;
+		while ((m = re.exec(t.text))) {
+			// "beurré" is not "beurre": a key ending in a plain e does not match an é
+			const last = t.original && t.pos ? t.original[t.pos[m.index + m[0].length - 1]] : '';
+			if (!(k.endsWith('e') && m[0].endsWith('e') && (last === 'é' || last === 'É'))) break;
+		}
+		if (m && (!best || m.index < best.start || (m.index === best.start && m.index + m[0].length > best.end)))
+			best = { start: m.index, end: m.index + m[0].length };
+	}
+	return best;
+}
+
+const UNITS =
+	"(?:k?g|mg|ml|cl|dl|l|litres?|c\\.?|cs|cc|cuil\\w*\\.?|tasses?|verres?|bols?|pincees?|gousses?|tranches?|boites?|sachets?|paquets?|briques?|pots?|bottes?|brins?|feuilles?|morceaux|pieces?|poignees?|branches?|filets?|noix|cubes?|rondelles?|bouquets?|zestes?|traits?)";
+const QTY_BEFORE = new RegExp(
+	"(?:\\d+(?:[.,/]\\d+)?(?! ?(?:min|mn|h\\b|heure|sec|°|degre))|[½¼¾⅓⅔]|\\b(?:un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|douze|quinze|vingt|demi|demie|quelques|pincee|filet|noix|noisette|trait|poignee|zeste)) ?" +
+		`(?:${UNITS}\\.?(?: a (?:soupe|cafe))? ?)?(?:de |d'|du |des )?(?:la |le |les |l')?$`
+);
+/** "Enrouler chaque endive dans une tranche de jambon": a quantity per piece, the text is enough. */
+const PER_PIECE = /\bchaque\b[^.;,]*$/;
+const PARTIAL_BEFORE = /\b(?:moitie|tiers|quart|reste|restant|restante|partie|peu)\b ?(?:de |d'|du |des )?(?:la |le |les |l')?$/;
+const QTY_AFTER = /^\s*\(\s*(?:\d|[½¼¾])/;
+
+/**
+ * A step's text cut after each ingredient mentioned there for the first time in its dish, with the quantity
+ * to show. `stepIndex` is the recipe step the text comes from (the timed plan may split a step).
+ */
+export function markQuantities(section: CookSection, stepIndex: number, text: string): StepPart[] {
+	const marks: { end: number; qty: string; title: string }[] = [];
+	const t = { ...fold(text), original: text };
+	const taken: [number, number][] = [];
+	section.ingredients.forEach((ing, i) => {
+		if (section.firstMention?.[i] !== stepIndex) return;
+		const m = findMention(t, ing.keys);
+		if (!m || taken.some(([a, b]) => m.start < b && a < m.end)) return;
+		taken.push([m.start, m.end]);
+		const before = t.text.slice(Math.max(0, m.start - 40), m.start);
+		let qty = '';
+		let title = '';
+		if (PER_PIECE.test(before)) {
+			// nothing to add
+		} else if (PARTIAL_BEFORE.test(before)) {
+			if (ing.main) {
+				qty = `sur ${ing.main}`;
+				title = `${ing.name} : ${ing.main} en tout`;
+			}
+		} else if (QTY_BEFORE.test(before) || QTY_AFTER.test(t.text.slice(m.end))) {
+			if (Math.abs(section.scale - 1) > 0.05) {
+				qty = `×${formatNumber(section.scale, { decimals: 2 })}`;
+				title = `Quantité du texte pour la recette d’origine : à multiplier par ${formatNumber(section.scale, { decimals: 2 })} (${ing.main || ing.name} en tout)`;
+			}
+		} else if (ing.main) {
+			qty = ing.main;
+			title = `${ing.name} : ${ing.main}${ing.hint ? ` (${ing.hint})` : ''}`;
+		}
+		if (qty) marks.push({ end: t.pos[m.end - 1] + 1, qty, title });
+	});
+	if (!marks.length) return [{ text }];
+	marks.sort((a, b) => a.end - b.end);
+	const parts: StepPart[] = [];
+	let from = 0;
+	for (const mk of marks) {
+		parts.push({ text: text.slice(from, mk.end), qty: mk.qty, title: mk.title });
+		from = mk.end;
+	}
+	if (from < text.length) parts.push({ text: text.slice(from) });
+	return parts;
 }
 
 export interface Schedule {
@@ -334,6 +518,8 @@ export interface TimelineEntry {
 	sectionName: string;
 	stepIndex: number;
 	text: string;
+	/** The text with quantities of ingredients mentioned for the first time (see `markQuantities`). */
+	parts: StepPart[];
 	/** Minutes from the start of the session. */
 	start: number;
 	/** End of the hands-on part. */
@@ -500,6 +686,7 @@ export function timeline(sections: CookSection[], kitchen = KITCHEN): Timeline {
 		.map((n) => ({
 			sectionKey: n.section.key,
 			sectionName: n.section.name,
+			parts: markQuantities(n.section, n.index, n.step.text),
 			stepIndex: n.index,
 			text: n.step.text,
 			start: n.start,

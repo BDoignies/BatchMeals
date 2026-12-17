@@ -11,7 +11,8 @@
 	const dietLabel = (d: string) => DIETS.find((x) => x.value === d)?.short ?? d;
 </script>
 
-<a class="card rc" {href}>
+<a class="card rc" class:with-photo={!!r.photo} {href}>
+	{#if r.photo}<img class="thumb" src="/{r.photo}" alt="" loading="lazy" />{/if}
 	<div class="top">
 		<h3>{r.name}</h3>
 		{#if r.favorite}<span class="fav" title="Favori">★</span>{/if}
@@ -43,6 +44,24 @@
 		gap: 0.35rem;
 		color: var(--text);
 		padding: 0.85rem 0.95rem;
+	}
+	.rc.with-photo {
+		display: grid;
+		grid-template-columns: 4.6rem 1fr;
+		column-gap: 0.8rem;
+		align-content: start;
+	}
+	.rc.with-photo > :not(.thumb) {
+		grid-column: 2;
+	}
+	.thumb {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		width: 4.6rem;
+		height: 4.6rem;
+		object-fit: cover;
+		border-radius: var(--radius-sm);
+		background: var(--surface-2);
 	}
 	.rc:active {
 		background: var(--surface-2);

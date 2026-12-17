@@ -105,7 +105,10 @@ const MIGRATIONS: string[] = [
 	// v2: an ingredient can be made at home from a recipe
 	`ALTER TABLE foods ADD COLUMN recipe_id INTEGER REFERENCES recipes(id) ON DELETE SET NULL;`,
 	// v3: generated shopping items are spread over shopping trips so fresh food is bought close to cooking
-	`ALTER TABLE shopping ADD COLUMN buy_on TEXT;`
+	`ALTER TABLE shopping ADD COLUMN buy_on TEXT;`,
+	// v4: shopping items remember the dishes they are for; recipes can have a photo (path inside DATA_DIR)
+	`ALTER TABLE shopping ADD COLUMN sources TEXT;
+	 ALTER TABLE recipes ADD COLUMN photo TEXT;`
 ];
 
 let db: Database.Database | null = null;

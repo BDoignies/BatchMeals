@@ -75,6 +75,8 @@ export interface Trip {
 	items: Map<number, number>;
 	/** Cooking days this trip is for. */
 	forDates: string[];
+	/** Dishes (demand refs) each food is bought for. */
+	refs: Map<number, Set<number>>;
 }
 
 export interface Spoiled {
@@ -150,15 +152,16 @@ export function planTrips(
 	if (keep.length && !tripDay.has(keepPoint)) tripDay.set(keepPoint, first);
 	if (mode === 'once') tripDay.set(first, first);
 
-	const out = new Map<number, Trip & { dates: Set<string> }>();
+	const out = new Map<number, Omit<Trip, 'forDates'> & { dates: Set<string> }>();
 	const add = (p: number, d: Demand) => {
 		const day = tripDay.get(p)!;
 		let t = out.get(day);
 		if (!t) {
-			t = { date: isoOf(day), items: new Map(), forDates: [], dates: new Set() };
+			t = { date: isoOf(day), items: new Map(), refs: new Map(), dates: new Set() };
 			out.set(day, t);
 		}
 		t.items.set(d.foodId, (t.items.get(d.foodId) ?? 0) + d.grams);
+		(t.refs.get(d.foodId) ?? t.refs.set(d.foodId, new Set()).get(d.foodId)!).add(d.ref);
 		t.dates.add(d.date);
 		return day;
 	};
@@ -170,6 +173,6 @@ export function planTrips(
 	for (const d of keep) add(keepPoint, d);
 	const list: Trip[] = [...out.values()]
 		.sort((a, b) => a.date.localeCompare(b.date))
-		.map((t) => ({ date: t.date, items: t.items, forDates: [...t.dates].sort() }));
+		.map((t) => ({ date: t.date, items: t.items, forDates: [...t.dates].sort(), refs: t.refs }));
 	return { trips: list, spoiled };
 }
